@@ -2,10 +2,10 @@
 ## Authoritative Project Plan and Implementation Contract
 
 **Project:** BadWolfMC Guardian / Cerberus
-**Document status:** Living implementation contract; Phases 0-7.5 complete; Phase 8 26.3 port in progress
+**Document status:** Living implementation contract; historical Phase 8 / 26.3 records retained; Phase 9 / 26.4 + Protocol v2 planned (see section 40)
 **Initial target:** Minecraft / Paper 26.2, Java 25
 **Current target:** Minecraft / Paper 26.3, Java 25
-**Date:** 2026-10-06
+**Date:** 2026-10-06 (Phase 9 planning addendum: 2026-12-08)
 
 ---
 
@@ -2476,3 +2476,16 @@ This note supersedes **toolchain/dependency versions only** in the historical Ph
 - Guardian-Velocity compiles against **Velocity API `4.3.0`**. This pins the API *version*, not an individual Velocity proxy server build.
 - The operator reports that the complete Java 25 build/test gate with `-Pvelocity_api_version="4.3.0"` passed on this 1.0.3 repository (`BUILD SUCCESSFUL`, 35 tasks executed). This is build compatibility evidence, **not** a claim of a completed Velocity 4.3.0 staging/live admission matrix.
 - No release version, wire protocol, Admission policy schema, runtime handshake, or platform adapter implementation changed as part of this toolchain alignment.
+
+
+---
+
+## 40. Phase 9 planned — Minecraft 26.4, Protocol v2 and client privacy
+
+**Decision dated 2026-12-08. Status: PLANNED, no implementation or verification claimed.**
+
+The 26.3 baseline remains the current deployed architecture. The next coordinated Minecraft/Paper/Fabric 26.4 upgrade is the migration boundary for a v2-only protocol using a client-contributed freshness nonce and the existing server nonce. This decision supersedes v1 challenge timestamp freshness (section 17.3) for the future 26.4 release, not the existing 26.3 implementation. Do not maintain parallel v1/v2 production protocols or permit a downgrade. Preserve the existing three trust domains, Ed25519 server/release signing, HMAC proxy assertions, shared admission semantics, Protection independence, and memory-only authority inspection. Plan cryptographic agility without implementing additional PQC modes.
+
+Before implementing v2, establish a private 26.4 compatibility baseline against supported APIs, including initial Presence delivery and CONFIGURATION/PLAY handoff behavior. Measure discovery usage and choose an explicit reliable supported transport if the fallback would become routine. Client authentication MUST be wall-clock independent and remain bounded by local elapsed time and exact connection identity. A signed client-nonce challenge MUST be validated before any manifest collection or disclosure in the pinned mode. No remote-driven arbitrary data access, insecure discovery fallback, or use of the new upstream mod-list payload as an admission or disclosure shortcut.
+
+The authoritative next-phase requirements and acceptance gates are [PHASE_9_HANDOFF.md](PHASE_9_HANDOFF.md) and [PHASE_9_VERIFICATION.md](PHASE_9_VERIFICATION.md). Preserve historical phase records; complete the new records only when actual build, live, privacy, release and rollback evidence exists.

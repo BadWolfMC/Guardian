@@ -69,3 +69,12 @@ Guardian intentionally avoids NMS/CraftBukkit implementation reflection, server 
 - Guardian Protection is not a substitute for permission configuration in the plugins whose commands it filters.
 
 Release decisions should be based on these documented limits, not on claims that Guardian can prove the state of hostile player hardware.
+
+
+## Planned Phase 9: client-disclosure and platform boundary
+
+**Planning addendum (2026-12-08); v2 is not implemented.** For the existing v1 pinned client, server authentication precedes manifest collection, while the unpinned mode intentionally lacks that trust gate. Coarse Presence may be sent before authentication. The client reads local Loader-known metadata and hashes eligible Loader-reported archive paths; it has no general server-directed path/command/file-transfer facility in the reviewed runtime. These assertions are scope-limited source observations, not a comprehensive audit of the installed game, launcher or other mods.
+
+The 26.4/Protocol v2 project adds an explicit client-side security acceptance gate: per-connection client nonce and bounded monotonic lifetime, one authenticated response, no downgrade, field allowlist and stable bounded local artifact reads, no credentials/paths/raw files/telemetry, explicit pinned trust failure, no extra disclosure via vanilla/Fabric mod-list channels, and negative tests for malformed/hostile peers. Host/runtime and third-party-mod vulnerabilities are independent residual risks; a Fabric mod is not a sandbox. PQC agility is a future design constraint, not a claim that this release implements quantum-resistant encryption or signatures.
+
+See [Phase 9 handoff](PHASE_9_HANDOFF.md) for the evidence and planned invariants and [Phase 9 verification](PHASE_9_VERIFICATION.md) for release blockers. The existing v1 documentation remains applicable until v2 implementation and release are verified.
