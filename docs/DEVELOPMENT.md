@@ -7,7 +7,7 @@ Guardian/Cerberus targets Java 25 and uses the repository Gradle wrapper.
 Use:
 
 ```powershell
-.\gradlew.bat clean test :guardian-paper:jar :guardian-velocity:jar :cerberus-fabric:build
+.\gradlew.bat "-PguardianVersion=1.0.3-phase9.1" clean test :guardian-paper:jar :guardian-velocity:jar :cerberus-fabric:build
 ```
 
 Do not replace the wrapper with a system Gradle installation. The authoritative wrapper is:
@@ -17,9 +17,7 @@ Do not replace the wrapper with a system Gradle installation. The authoritative 
 - `gradle/wrapper/gradle-wrapper.jar`
 - `gradle/wrapper/gradle-wrapper.properties`
 
-The wrapper currently resolves Gradle 9.8.1. Guardian-Velocity compiles against the Velocity 4.3.0 API (no individual server build pinned).
-
-The current platform target is Minecraft/Paper 26.3 with Fabric Loader 0.19.5 and Fabric API 0.162.0+26.3. Guardian keeps the Paper dependency on the supported dynamic `26.3.build.+` line.
+The wrapper resolves Gradle 9.9.4. The private Phase 9.1 comparison targets Minecraft/Paper 26.4.1, Paper `26.4.1.build.+`, Velocity API 4.4.1, Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, and Loom 1.20.2. It is not a release; use the explicit private version override and gate in [PHASE_9_1_COMPATIBILITY.md](PHASE_9_1_COMPATIBILITY.md). Public installation guides describe the retained 1.0.3/26.3 release until v2 qualifies.
 
 ## Release identities and official Cerberus signing
 

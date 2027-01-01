@@ -492,3 +492,15 @@ The current execution sandbox has Java 21 rather than the required Java 25, so t
 This narrow maintenance change aligns the root Gradle wrapper task with the already-checked-in Gradle 9.8.1 distribution/checksum and updates the shared Velocity API compile/test dependency from `4.2.1-SNAPSHOT` to the unqualified version `4.3.0` (no individual proxy server build pinned). The current-facing README, contribution, development, release, and Velocity installation docs and the exact-version architecture test are updated to match. Prior Phase 8 candidate documents remain dated historical evidence.
 
 The operator independently reported a successful Java 25 `clean test :guardian-paper:jar :guardian-velocity:jar :cerberus-fabric:build` with `-Pvelocity_api_version="4.3.0"` before the default property was updated (`BUILD SUCCESSFUL`, 35 tasks executed). The updated default dependency must still pass the ordinary complete build in CI/local verification before release. A live Velocity 4.3.0 admission/session smoke is separate from this compile/test evidence. No product-version change, runtime logic, signature/authentication, wire-protocol, or policy-schema modification is included.
+
+## Phase 9.0 entering baseline — 2026-12-30
+
+See [PHASE_9_0_BASELINE.md](PHASE_9_0_BASELINE.md) for exact source archive/hash, clean develop checkpoint, retained 1.0.3 release checksum/provenance/signature checks, upstream references, and pending build/CI/operator evidence. Dependabot advanced checked-in Gradle to 9.9.4 and CI/release wrapper-validation to 6.5.0; separate narrow maintenance aligns the root wrapper task and current-facing docs. No runtime source, protocol, schema or dependency change. No new Java 25 project test result or live verification is claimed.
+
+### 2026-12-31 local baseline acceptance and private port
+
+Operator Windows build at the exact previously reviewed 9.0 content passed: 408 reported, 397 passed, 11 Windows symlink-privilege skips, zero failures/errors. See baseline section 6 for archive/log hashes and per-module receipts. No fresh CI/live claim. Private 9.1 target changes only platform coordinates, metadata and corresponding existing architecture expectations; no protocol or runtime implementation changes are made by the initial patch. See [Phase 9.1 compatibility](PHASE_9_1_COMPATIBILITY.md).
+
+### 2026-12-31 private 26.4.1 build and Fabric source review
+
+Exact previously reviewed tree matched supplied source; all 408 JUnit cases retained the 9.0 outcomes (397 passed, 11 documented skips, zero failures/errors). Private artifact CRC, metadata and SHA-256 receipts and specific Fabric source findings are in [PHASE_9_1_COMPATIBILITY.md](PHASE_9_1_COMPATIBILITY.md); CI, live transport and actual wire observation remain pending. No runtime Java changes or release authorization.

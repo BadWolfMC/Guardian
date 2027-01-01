@@ -49,9 +49,9 @@ class GuardianPaperResourcesTest {
     }
 
     @Test
-    void phase8PaperMetadataTargetsApi263() throws Exception {
+    void paperMetadataTargetsApi2641() throws Exception {
         ClassLoader loader = GuardianPaperResourcesTest.class.getClassLoader();
-        assertResourceContains(loader, "plugin.yml", "api-version: '26.3'");
+        assertResourceContains(loader, "plugin.yml", "api-version: '26.4.1'");
     }
 
     @Test

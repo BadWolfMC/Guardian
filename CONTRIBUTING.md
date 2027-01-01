@@ -5,13 +5,13 @@ Small, focused fixes and documentation improvements are welcome. For substantial
 ## Development requirements
 
 - Java 25
-- repository Gradle wrapper (Gradle 9.8.1)
-- Minecraft/Paper/Fabric 26.3
+- repository Gradle wrapper (Gradle 9.9.4)
+- Minecraft/Paper/Fabric 26.4.1 for the private Phase 9.1 comparison (released 1.0.3 remains 26.3)
 
 Run the full gate before proposing a code change:
 
 ```text
-./gradlew clean test :guardian-paper:jar :guardian-velocity:jar :cerberus-fabric:build
+./gradlew -PguardianVersion=1.0.3-phase9.1 clean test :guardian-paper:jar :guardian-velocity:jar :cerberus-fabric:build
 ```
 
 Do not commit build outputs, Gradle state, release staging directories, private keys, third-party approved mod JARs, or administrator-local configuration.

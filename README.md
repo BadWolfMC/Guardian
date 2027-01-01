@@ -13,6 +13,8 @@ For a Velocity network, Guardian-Velocity can act as the Admission authority wit
 
 ## Requirements
 
+The requirements below describe released 1.0.3. The private 26.4.1 comparison is development-only (see [Phase 9.1](docs/PHASE_9_1_COMPATIBILITY.md)).
+
 - Java 25
 - Paper 26.3 for Guardian-Paper
 - Velocity 4.3.0 for Guardian-Velocity deployments (API version; no individual server build pinned)
@@ -99,7 +101,7 @@ guardian.protection.notify
 
 ## Build
 
-Use the repository Gradle wrapper with Java 25. The wrapper is pinned to Gradle 9.8.1.
+Use the repository Gradle wrapper with Java 25. The wrapper is pinned to Gradle 9.9.4.
 
 Windows:
 
